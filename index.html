@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11120f">
+  <title>Fuori Forma — Idee in movimento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#11120f",
+            paper: "#f2f0e9",
+            acid: "#d4ff4f"
+          },
+          fontFamily: {
+            display: ["Manrope", "sans-serif"],
+            body: ["DM Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", sans-serif; }
+    .display-font { font-family: "Manrope", sans-serif; }
+    .scroll-path { overflow: visible; }
+    .project-image img { transition: transform 800ms cubic-bezier(.2,.7,.2,1); }
+    .project-image:hover img { transform: scale(1.045); }
+    .project-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.42));
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden overflow-hidden bg-ink text-paper antialiased">
+  <!-- Loading screen -->
+  <div id="loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink transition-opacity duration-700" aria-label="Caricamento">
+    <span class="display-font text-2xl font-extrabold tracking-[-0.08em]">F<span class="text-acid">/</span>F</span>
+    <div class="mt-6 h-px w-32 overflow-hidden bg-white/20">
+      <div class="h-full w-full origin-left animate-[loadbar_3s_ease-in-out_forwards] bg-acid"></div>
+    </div>
+    <span class="mt-3 text-[10px] uppercase tracking-[.25em] text-white/50">Un attimo soltanto</span>
+  </div>
+  <style>
+    @keyframes loadbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  </style>
+
+  <header class="absolute left-0 top-0 z-20 w-full px-6 py-6 md:px-12 md:py-8">
+    <nav class="mx-auto flex max-w-[1440px] items-center justify-between" aria-label="Navigazione principale">
+      <a href="#inizio" class="display-font text-lg font-extrabold tracking-[-0.08em]" aria-label="Fuori Forma, inizio">F<span class="text-acid">/</span>F</a>
+      <div class="hidden items-center gap-8 text-xs uppercase tracking-[.13em] text-white/65 md:flex">
+        <a class="transition-colors hover:text-acid" href="#visione">Visione</a>
+        <a class="transition-colors hover:text-acid" href="#progetto">Progetto</a>
+      </div>
+      <a href="mailto:ciao@fuoriforma.studio" class="group flex items-center gap-3 text-xs uppercase tracking-[.12em]">
+        <span class="hidden transition-colors group-hover:text-acid sm:inline">Parliamone</span>
+        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 transition-all group-hover:border-acid group-hover:bg-acid group-hover:text-ink" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="page" class="relative">
+    <!-- SVG line follows the full page scroll -->
+    <svg class="scroll-path pointer-events-none absolute inset-0 z-[1] h-full w-full" viewBox="0 0 1000 3000" preserveAspectRatio="none" aria-hidden="true">
+      <path id="scroll-line" d="M 115 205 C 430 285 750 90 880 255 C 1030 440 740 600 490 745 C 245 885 90 1030 205 1190 C 320 1350 790 1270 860 1470 C 930 1660 620 1810 390 1940 C 160 2070 140 2240 355 2320 C 590 2410 820 2260 890 2455 C 960 2645 620 2790 395 2860 C 280 2895 195 2910 115 2940" fill="none" stroke="#d4ff4f" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+    </svg>
+
+    <!-- Section 1: opening -->
+    <section id="inizio" class="relative z-[2] flex min-h-[860px] flex-col justify-end px-6 pb-16 pt-36 md:min-h-screen md:px-12 md:pb-20">
+      <div class="pointer-events-none absolute right-[10%] top-[22%] hidden h-36 w-36 rounded-full border border-white/10 md:block">
+        <span class="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-acid"></span>
+      </div>
+      <div class="mx-auto w-full max-w-[1440px]">
+        <div class="mb-8 flex items-center gap-3 text-[10px] uppercase tracking-[.25em] text-white/55 md:text-xs">
+          <span class="h-px w-8 bg-acid"></span>
+          Studio creativo indipendente · Milano
+        </div>
+        <h1 class="reveal-title display-font max-w-6xl text-[clamp(4rem,12.7vw,12rem)] font-medium leading-[.82] tracking-[-.09em]">
+          Idee in<br><span class="ml-[.38em] text-acid">movimento.</span>
+        </h1>
+        <div class="mt-12 flex flex-col justify-between gap-8 md:ml-auto md:mt-16 md:max-w-[540px] md:flex-row md:items-end">
+          <p class="max-w-sm text-base leading-relaxed text-white/60 md:text-lg">Diamo forma a storie digitali capaci di sorprendere, con un pensiero chiaro e un pizzico di meraviglia.</p>
+          <a href="#visione" class="group flex w-fit items-center gap-4 text-[10px] uppercase tracking-[.2em]">
+            Scorri per esplorare
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 transition-all group-hover:border-acid group-hover:bg-acid group-hover:text-ink" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <div class="absolute bottom-8 left-6 hidden text-[10px] uppercase tracking-[.2em] text-white/35 md:block md:left-12">01 — 03</div>
+    </section>
+
+    <!-- Section 2: studio vision -->
+    <section id="visione" class="relative z-[2] px-6 py-28 md:px-12 md:py-40">
+      <div class="mx-auto grid max-w-[1440px] gap-14 md:grid-cols-12 md:gap-8">
+        <div class="md:col-span-3">
+          <p class="mb-6 flex items-center gap-3 text-[10px] uppercase tracking-[.22em] text-white/50 md:text-xs">
+            <span class="h-px w-7 bg-acid"></span> Il nostro approccio
+          </p>
+          <p class="max-w-[200px] text-sm leading-relaxed text-white/45">Curiosità prima di tutto. Poi idee, immagini e dettagli che fanno la differenza.</p>
+        </div>
+        <div class="md:col-span-8 md:col-start-5">
+          <h2 class="reveal-title display-font text-[clamp(2.8rem,7.2vw,7.2rem)] font-medium leading-[.95] tracking-[-.075em]">
+            La forma giusta<br>è quella che<br><span class="text-acid">ti sorprende.</span>
+          </h2>
+          <div class="mt-10 flex flex-col gap-8 border-t border-white/15 pt-6 sm:flex-row sm:items-start sm:justify-between">
+            <p class="max-w-md text-sm leading-relaxed text-white/60 md:text-base">Un buon progetto non segue una formula: parte da una domanda, trova la propria voce e trasforma ogni incontro in un'esperienza da ricordare.</p>
+            <a href="mailto:ciao@fuoriforma.studio" class="group flex shrink-0 items-center gap-3 text-xs uppercase tracking-[.15em] transition-colors hover:text-acid">
+              Scopri il nostro mondo <span class="text-lg transition-transform group-hover:translate-x-1">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: project with two images -->
+    <section id="progetto" class="relative z-[2] px-6 pb-32 pt-20 md:px-12 md:pb-40 md:pt-28">
+      <div class="mx-auto max-w-[1440px]">
+        <div class="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+          <div>
+            <p class="mb-5 flex items-center gap-3 text-[10px] uppercase tracking-[.22em] text-white/50 md:text-xs">
+              <span class="h-px w-7 bg-acid"></span> Una storia, due sguardi
+            </p>
+            <h2 class="reveal-title display-font text-[clamp(3.2rem,8vw,8rem)] font-medium leading-[.85] tracking-[-.08em]">Materia<br><span class="text-acid">viva.</span></h2>
+          </div>
+          <p class="max-w-xs text-sm leading-relaxed text-white/55 md:mb-2">Un'identità che prende vita tra paesaggio, luce e nuove possibilità.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-12 md:gap-6">
+          <a href="mailto:ciao@fuoriforma.studio" class="project-image group relative block aspect-[4/3] overflow-hidden bg-[#353a2d] md:col-span-8 md:aspect-[1.4/1]" aria-label="Contattaci per il progetto Materia viva">
+            <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85" alt="Luce calda del sole che attraversa un paesaggio naturale" loading="lazy">
+            <div class="absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between p-5 md:p-8">
+              <div>
+                <span class="mb-2 block text-[10px] uppercase tracking-[.2em] text-white/70">Identità · Campagna</span>
+                <span class="display-font text-2xl font-medium tracking-[-.04em] md:text-4xl">Materia viva</span>
+              </div>
+              <span class="flex h-11 w-11 items-center justify-center rounded-full border border-white/50 transition-all group-hover:border-acid group-hover:bg-acid group-hover:text-ink" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a href="mailto:ciao@fuoriforma.studio" class="project-image group relative block aspect-[4/3] overflow-hidden bg-[#333b40] md:col-span-4 md:mt-24 md:aspect-[.78/1]" aria-label="Contattaci per scoprire altri dettagli del progetto">
+            <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=85" alt="Onde del mare blu in movimento" loading="lazy">
+            <div class="absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between p-5">
+              <div>
+                <span class="mb-2 block text-[10px] uppercase tracking-[.2em] text-white/70">Direzione artistica</span>
+                <span class="display-font text-xl font-medium tracking-[-.04em]">Un nuovo respiro</span>
+              </div>
+              <span class="text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </div>
+        <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-5 text-[10px] uppercase tracking-[.18em] text-white/45">
+          <span>Progetto selezionato · 2026</span>
+          <a class="transition-colors hover:text-acid" href="mailto:ciao@fuoriforma.studio">Parliamo del tuo progetto ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-[2] border-t border-white/15 px-6 py-10 md:px-12 md:py-12">
+    <div class="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 sm:flex-row sm:items-end">
+      <div>
+        <a href="#inizio" class="display-font text-2xl font-extrabold tracking-[-0.08em]">F<span class="text-acid">/</span>F</a>
+        <p class="mt-3 text-xs text-white/45">Idee in movimento, da Milano al mondo.</p>
+      </div>
+      <div class="flex flex-col gap-3 text-xs text-white/55 sm:items-end">
+        <a href="mailto:ciao@fuoriforma.studio" class="transition-colors hover:text-acid">ciao@fuoriforma.studio</a>
+        <span>© Fuori Forma 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap-trial@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap-trial@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap-trial@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script>
+    // Hide the loader three seconds after the page is ready.
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.querySelector("#loader").classList.add("opacity-0", "pointer-events-none");
+        document.body.classList.remove("overflow-hidden");
+      }, 3000);
+    });
+
+    // Draw the line with scroll; scrubbing also erases it on the way back.
+    gsap.registerPlugin(ScrollTrigger);
+    const line = document.querySelector("#scroll-line");
+    if (window.DrawSVGPlugin) {
+      gsap.registerPlugin(DrawSVGPlugin);
+      gsap.fromTo(line, { drawSVG: "0%" }, {
+        drawSVG: "100%",
+        ease: "none",
+        scrollTrigger: { trigger: "#page", start: "top top", end: "bottom bottom", scrub: 1 }
+      });
+    } else {
+      const length = line.getTotalLength();
+      line.style.strokeDasharray = length;
+      line.style.strokeDashoffset = length;
+      gsap.to(line, {
+        strokeDashoffset: 0,
+        ease: "none",
+        scrollTrigger: { trigger: "#page", start: "top top", end: "bottom bottom", scrub: 1 }
+      });
+    }
+
+    // Titles replay whenever they enter the viewport again.
+    gsap.utils.toArray(".reveal-title").forEach((title) => {
+      gsap.from(title, {
+        y: 70,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: title,
+          start: "top 85%",
+          toggleActions: "play reverse play reverse"
+        }
+      });
+    });
+  </script>
+</body>
+</html>
